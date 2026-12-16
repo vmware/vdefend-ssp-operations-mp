@@ -216,7 +216,8 @@ def test_two_dashboards_ship():
 def test_manifest_is_consistent():
     manifest = json.loads((ROOT / "manifest.txt").read_text())
     assert manifest["adapter_kinds"] == ["vDefendSSP"]
-    assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
+    # CI appends the run number (1.0.0.<run>) to untagged builds.
+    assert re.fullmatch(r"\d+\.\d+\.\d+(\.\d+)?", manifest["version"])
     assert (ROOT / manifest["eula_file"]).read_text().strip()
     icon = Image.open(ROOT / manifest["pak_icon"])
     assert icon.size == (256, 256) and icon.format == "PNG"
