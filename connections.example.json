@@ -1,0 +1,80 @@
+{
+    "connections": [
+        {
+            "name": "lab-ssp",
+            "identifiers": {
+                "ssp_host": {
+                    "value": "ssp.lab.local",
+                    "required": true,
+                    "part_of_uniqueness": true
+                },
+                "nsx_managers": {
+                    "value": "nsx-vip.lab.local",
+                    "required": false,
+                    "part_of_uniqueness": false
+                },
+                "unused_threshold_days": {
+                    "value": "90",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "new_rule_grace_days": {
+                    "value": "30",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "hit_source": {
+                    "value": "AUTO",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "max_rule_objects": {
+                    "value": "20000",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "forward_alarms": {
+                    "value": "true",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "validate_certificates": {
+                    "value": "false",
+                    "required": true,
+                    "part_of_uniqueness": false
+                },
+                "container_memory_limit": {
+                    "value": "1024",
+                    "required": true,
+                    "part_of_uniqueness": false
+                }
+            },
+            "credential": {
+                "credential_kind_key": "ssp_credential",
+                "ssp_username": {
+                    "password": false,
+                    "required": true,
+                    "value": "ops-auditor"
+                },
+                "ssp_password": {
+                    "password": true,
+                    "required": true,
+                    "value": "CHANGE_ME"
+                },
+                "nsx_username": {
+                    "password": false,
+                    "required": false,
+                    "value": "ops-auditor"
+                },
+                "nsx_password": {
+                    "password": true,
+                    "required": false,
+                    "value": "CHANGE_ME"
+                }
+            },
+            "suite_api_hostname": "vcf-ops.lab.local",
+            "suite_api_username": "admin",
+            "suite_api_password": "CHANGE_ME"
+        }
+    ]
+}

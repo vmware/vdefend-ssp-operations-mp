@@ -1,0 +1,963 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Content>
+<Views>
+<ViewDef id="f1edab2a-d291-59bc-95ee-45da76ddbbc8">
+<Title>vDefend SSP - Unused DFW Rules</Title>
+<Description>DFW rules with no hits for the unused threshold, or never hit since they were created.</Description>
+<SubjectType adapterKind="vDefendSSP" filter='[[{"condition":"EQUALS","transform":"CURRENT","metricKey":"usage|is_unused","metricValue":{"isStringMetric":false,"value":1},"businessHours":false,"filterType":"metrics"}]]' resourceKind="dfw_rule" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" filter='[[{"condition":"EQUALS","transform":"CURRENT","metricKey":"usage|is_unused","metricValue":{"isStringMetric":false,"value":1},"businessHours":false,"filterType":"metrics"}]]' resourceKind="dfw_rule" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_unused_rules" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_unused_rules" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|policy_name"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Policy"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|state"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Usage State"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="hits|total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Hits (Cumulative)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|days_since_last_hit"/>
+<Property name="preferredUnitId" value="days"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Days Since Last Hit"/>
+<Property name="sortCriteria" value="false"/>
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|last_hit_confidence"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Last Hit Source"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="hits|evidence"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Counter Source"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|action"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Action"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|source_groups"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Sources"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|destination_groups"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Destinations"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|services"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Services"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|last_modified"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Last Modified"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|path"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Path"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_unused_rules" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_unused_rules" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_unused_rules"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="b79c70b3-f22c-522c-b311-fe0b69535a40">
+<Title>vDefend SSP - Busiest DFW Rules</Title>
+<Description>DFW rules by hits in the last collection.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="dfw_rule" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="dfw_rule" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_busiest_rules" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_busiest_rules" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|policy_name"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Policy"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="hits|delta"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Hits (Last Collection)"/>
+<Property name="sortCriteria" value="false"/>
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="hits|total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Hits (Cumulative)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|state"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Usage State"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|action"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_rule"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Action"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_busiest_rules" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_busiest_rules" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_busiest_rules"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="77b56ea7-0705-5bd5-8531-33361ec6390d">
+<Title>vDefend SSP - Policy Rule Hygiene</Title>
+<Description>Rule usage per DFW security policy.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="dfw_policy" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="dfw_policy" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_policy_hygiene" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_policy_hygiene" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|category"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Category"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Rules"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|active"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Active"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|unused"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Unused"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|unused_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Unused (%)"/>
+<Property name="sortCriteria" value="false"/>
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|never_hit"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Never Hit"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|stale"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Stale"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|disabled"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Disabled"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|hits_delta"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="dfw_policy"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Hits (Last Collection)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_policy_hygiene" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_policy_hygiene" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_policy_hygiene"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="6b44a26a-1abe-51fc-9ddf-74848cc5cbbf">
+<Title>vDefend SSP - Feature Health</Title>
+<Description>Status of the vDefend features deployed on SSP.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_feature" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_feature" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_feature_health" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_feature_health" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="status|text"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_feature"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Status"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="services|up"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_feature"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Services Up"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="services|total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_feature"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Services"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="services|not_up"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_feature"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Services Not Up"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="replicas|ready_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_feature"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Replicas Ready (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_feature_health" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_feature_health" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_feature_health"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="8fae30af-3aea-5339-ae49-ce795193945f">
+<Title>vDefend SSP - Service Categories</Title>
+<Description>Health and resource use of the SSP service categories.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_service" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_service" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_service_health" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_service_health" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="status|text"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_service"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Status"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="cpu|utilization_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_service"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="CPU (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="memory|utilization_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_service"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Memory (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="storage|utilization_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_service"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Storage (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_service_health" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_service_health" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_service_health"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="332463fa-50ff-50d2-bb8e-bc821adc4eae">
+<Title>vDefend SSP - Nodes</Title>
+<Description>Resource use of SSP Kubernetes nodes.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_node" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_node" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_node_usage" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_node_usage" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|cpu_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_node"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="CPU (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|memory_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_node"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Memory (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="usage|disk_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_node"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Disk (%)"/>
+<Property name="sortCriteria" value="false"/>
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_node_usage" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_node_usage" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_node_usage"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+<ViewDef id="5cc56a18-98d5-5ea5-a45c-ee476b06af76">
+<Title>vDefend SSP - NSX Sites</Title>
+<Description>Connection status and rule hygiene per onboarded NSX site.</Description>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_site" type="descendant"/>
+<SubjectType adapterKind="vDefendSSP" resourceKind="ssp_site" type="self"/>
+<Usage>dashboard</Usage>
+<Usage>report</Usage>
+<Usage>details</Usage>
+<Usage>content</Usage>
+<Controls>
+<Control id="time-interval-selector_site_status" type="time-interval-selector" visible="false">
+<Property name="advancedTimeMode" value="false"/>
+<Property name="unit" value="DAYS"/>
+<Property name="count" value="7"/>
+</Control>
+<Control id="attributes-selector_site_status" type="attributes-selector" visible="false">
+<Property name="attributeInfos"><List>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="status|connection_status"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Connection"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="status|cluster_status"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Cluster"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="config|nsx_version"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="NSX Version"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Rules"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="rules|unused_pct"/>
+<Property name="preferredUnitId" value="percent"/>
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Unused (%)"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="analysis|anomalies_total"/>
+
+<Property name="isStringAttribute" value="false"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="false"/>
+<Property name="displayName" value="Anomalies"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+<Item><Value>
+<Property name="objectType" value="RESOURCE"/>
+<Property name="attributeKey" value="analysis|last_status"/>
+
+<Property name="isStringAttribute" value="true"/>
+<Property name="adapterKind" value="vDefendSSP"/>
+<Property name="resourceKind" value="ssp_site"/>
+<Property name="rollUpType" value="NONE"/>
+<Property name="rollUpCount" value="0"/>
+<Property name="transformations"><List><Item value="CURRENT"/></List></Property>
+<Property name="isProperty" value="true"/>
+<Property name="displayName" value="Last Analysis"/>
+
+<Property name="addTimestampAsColumn" value="false"/>
+<Property name="isShowRelativeTimestamp" value="false"/>
+</Value></Item>
+</List></Property>
+</Control>
+<Control id="pagination-control_site_status" type="pagination-control" visible="true">
+<Property name="start" value="0"/>
+<Property name="size" value="50"/>
+</Control>
+<Control id="metadata_site_status" type="metadata" visible="false">
+<Property name="maxPointsCount" value="5000"/>
+<Property name="hideObjectNameColumn" value="false"/>
+<Property name="listTopResultSize" value="-1"/>
+</Control>
+</Controls>
+<DataProviders>
+<DataProvider dataType="list-view" id="list-view_site_status"/>
+</DataProviders>
+<Presentation type="list"/>
+</ViewDef>
+</Views>
+</Content>

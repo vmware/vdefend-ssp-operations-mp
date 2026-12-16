@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alertContent>
+    <AlertDefinitions>
+        <AlertDefinition adapterKind="vDefendSSP" description="The adapter could not read platform status from SSP. The API error is on the object as Health|API Error." id="AlertDefinition-vDefendSSP-api_unreachable" name="SSP API is unreachable from the collector" resourceKind="ssp_platform" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="critical">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-api_unreachable"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-api_unreachable"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="SSP reports overall platform health as DOWN." id="AlertDefinition-vDefendSSP-platform_down" name="SSP platform is down" resourceKind="ssp_platform" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="critical">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-platform_down"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-platform_down"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="SSP reports overall platform health as partially up or degraded." id="AlertDefinition-vDefendSSP-platform_degraded" name="SSP platform is degraded" resourceKind="ssp_platform" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-platform_degraded"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-platform_degraded"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Platform storage is running out. SSP pauses flow ingestion when disk pressure is high." id="AlertDefinition-vDefendSSP-platform_storage" name="SSP storage utilization is high" resourceKind="ssp_platform" subType="20" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="automatic">
+                <SymptomSet applyOn="self" aggregation="any" operator="or">
+                    <Symptom ref="SymptomDefinition-vDefendSSP-platform_storage_warning"/>
+                    <Symptom ref="SymptomDefinition-vDefendSSP-platform_storage_critical"/>
+                </SymptomSet>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-platform_storage"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Platform memory use has stayed above the threshold." id="AlertDefinition-vDefendSSP-platform_memory" name="SSP memory utilization is high" resourceKind="ssp_platform" subType="20" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-platform_memory"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-platform_memory"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Platform CPU use has stayed above the threshold." id="AlertDefinition-vDefendSSP-platform_cpu" name="SSP CPU utilization is high" resourceKind="ssp_platform" subType="19" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-platform_cpu"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-platform_cpu"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="A deployed vDefend feature on SSP reports DOWN." id="AlertDefinition-vDefendSSP-feature_down" name="SSP feature is down" resourceKind="ssp_feature" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="critical">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-feature_down"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-feature_down"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="A deployed vDefend feature on SSP is partially up." id="AlertDefinition-vDefendSSP-feature_degraded" name="SSP feature is degraded" resourceKind="ssp_feature" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-feature_degraded"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-feature_degraded"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="A platform service category reports DOWN or degraded." id="AlertDefinition-vDefendSSP-service_unhealthy" name="SSP service category is unhealthy" resourceKind="ssp_service" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="automatic">
+                <SymptomSet applyOn="self" aggregation="any" operator="or">
+                    <Symptom ref="SymptomDefinition-vDefendSSP-service_degraded"/>
+                    <Symptom ref="SymptomDefinition-vDefendSSP-service_down"/>
+                </SymptomSet>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-service_unhealthy"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Disk use on an SSP Kubernetes node is above the threshold." id="AlertDefinition-vDefendSSP-node_disk" name="SSP node disk usage is high" resourceKind="ssp_node" subType="20" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="automatic">
+                <SymptomSet applyOn="self" aggregation="any" operator="or">
+                    <Symptom ref="SymptomDefinition-vDefendSSP-node_disk_warning"/>
+                    <Symptom ref="SymptomDefinition-vDefendSSP-node_disk_critical"/>
+                </SymptomSet>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-node_disk"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="One or more critical alarms are open on SSP. They are also raised as events on this object." id="AlertDefinition-vDefendSSP-alarms_critical" name="SSP has open critical alarms" resourceKind="ssp_platform" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="critical">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-alarms_critical"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-alarms_critical"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="One or more high severity alarms are open on SSP." id="AlertDefinition-vDefendSSP-alarms_high" name="SSP has open high severity alarms" resourceKind="ssp_platform" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="immediate">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-alarms_high"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-alarms_high"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="SSP reports an unhealthy connection to this NSX site. Rule metrics and inventory from the site may stop updating." id="AlertDefinition-vDefendSSP-site_disconnected" name="NSX site connection to SSP is unhealthy" resourceKind="ssp_site" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="critical">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-site_disconnected"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-site_disconnected"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="An SSP sync agent on this NSX site is not up, so its configuration and inventory may be stale." id="AlertDefinition-vDefendSSP-site_agents" name="SSP sync agent on the NSX site is not up" resourceKind="ssp_site" subType="18" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="or">
+                    <Symptom ref="SymptomDefinition-vDefendSSP-site_infra_agent"/>
+                    <Symptom ref="SymptomDefinition-vDefendSSP-site_inventory_agent"/>
+                </SymptomSet>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-site_agents"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="SSP has no record of a successful backup." id="AlertDefinition-vDefendSSP-backup_missing" name="SSP has no successful backup" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-backup_missing"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-backup_missing"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The most recent successful SSP backup is older than 48 hours." id="AlertDefinition-vDefendSSP-backup_stale" name="SSP backup is out of date" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-backup_stale"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-backup_stale"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The most recent SSP backup attempt failed." id="AlertDefinition-vDefendSSP-backup_failed" name="Last SSP backup failed" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="immediate">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-backup_failed"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-backup_failed"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The earliest license on SSP is close to expiry." id="AlertDefinition-vDefendSSP-license_expiring" name="SSP license is expiring" resourceKind="ssp_platform" subType="21" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="automatic">
+                <SymptomSet applyOn="self" aggregation="any" operator="or">
+                    <Symptom ref="SymptomDefinition-vDefendSSP-license_warning"/>
+                    <Symptom ref="SymptomDefinition-vDefendSSP-license_critical"/>
+                </SymptomSet>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-license_expiring"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="At least 20 percent of the judged DFW rules on this site are unused." id="AlertDefinition-vDefendSSP-site_unused_rules" name="High share of unused DFW rules on the NSX site" resourceKind="ssp_site" subType="21" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="info">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-site_unused_rules"/>
+                <Impact key="efficiency" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-site_unused_rules"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="At least half of the judged rules in this security policy are unused." id="AlertDefinition-vDefendSSP-policy_unused_rules" name="Most rules in the DFW policy are unused" resourceKind="dfw_policy" subType="21" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="info">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-policy_unused_rules"/>
+                <Impact key="efficiency" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-policy_unused_rules"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The latest Rule Analysis reported contradictions between rules on this site." id="AlertDefinition-vDefendSSP-rule_conflicts" name="Rule Analysis found contradicting DFW rules" resourceKind="ssp_site" subType="21" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-rule_conflicts"/>
+                <Impact key="risk" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-rule_conflicts"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The latest Rule Analysis finished more than eight days ago." id="AlertDefinition-vDefendSSP-analysis_old" name="Rule Analysis has not run recently" resourceKind="ssp_site" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="info">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-analysis_old"/>
+                <Impact key="efficiency" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-analysis_old"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="The adapter could not read previous rule state from VCF Operations, so rule usage was not evaluated. Stored state is preserved." id="AlertDefinition-vDefendSSP-tracking_off" name="DFW rule usage tracking is not running" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-tracking_off"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-tracking_off"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Rule usage is based on partial data, so some rules may be missing or show as unknown." id="AlertDefinition-vDefendSSP-coverage_partial" name="DFW rule inventory or counters are incomplete" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-coverage_partial"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-coverage_partial"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="Some rules were not collected because of the Maximum Rule Objects setting." id="AlertDefinition-vDefendSSP-rules_truncated" name="DFW rule count exceeds the configured limit" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="warning">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-rules_truncated"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-rules_truncated"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+        <AlertDefinition adapterKind="vDefendSSP" description="One or more collection sections have failed, while others still report." id="AlertDefinition-vDefendSSP-collection_partial" name="SSP collection is partly failing" resourceKind="ssp_platform" subType="22" type="15" waitCycle="1" cancelCycle="1">
+            <State severity="info">
+                <SymptomSet applyOn="self" aggregation="any" operator="and" ref="SymptomDefinition-vDefendSSP-collection_partial"/>
+                <Impact key="health" type="badge"/>
+                <Recommendations>
+                    <Recommendation priority="1" ref="Recommendation-vDefendSSP-collection_partial"/>
+                </Recommendations>
+            </State>
+        </AlertDefinition>
+    </AlertDefinitions>
+    <SymptomDefinitions>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-api_unreachable" name="SSP API is unreachable from the collector (critical)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="health|api_reachable" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_down" name="SSP platform is down (critical)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="health|platform_state" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_degraded" name="SSP platform is degraded (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="health|platform_state" operator="=" thresholdType="static" type="metric" value="50" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_storage_warning" name="SSP storage utilization is high (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="storage|utilization_pct" operator="&gt;=" thresholdType="static" type="metric" value="85" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_storage_critical" name="SSP storage utilization is high (critical)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="storage|utilization_pct" operator="&gt;=" thresholdType="static" type="metric" value="95" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_memory" name="SSP memory utilization is high (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="memory|utilization_pct" operator="&gt;=" thresholdType="static" type="metric" value="90" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-platform_cpu" name="SSP CPU utilization is high (warning)" resourceKind="ssp_platform" waitCycle="3" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="cpu|utilization_pct" operator="&gt;=" thresholdType="static" type="metric" value="85" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-feature_down" name="SSP feature is down (critical)" resourceKind="ssp_feature" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="status|state" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-feature_degraded" name="SSP feature is degraded (warning)" resourceKind="ssp_feature" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="status|state" operator="=" thresholdType="static" type="metric" value="50" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-service_degraded" name="SSP service category is unhealthy (warning)" resourceKind="ssp_service" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="status|state" operator="=" thresholdType="static" type="metric" value="50" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-service_down" name="SSP service category is unhealthy (critical)" resourceKind="ssp_service" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="status|state" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-node_disk_warning" name="SSP node disk usage is high (warning)" resourceKind="ssp_node" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="usage|disk_pct" operator="&gt;=" thresholdType="static" type="metric" value="85" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-node_disk_critical" name="SSP node disk usage is high (critical)" resourceKind="ssp_node" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="usage|disk_pct" operator="&gt;=" thresholdType="static" type="metric" value="95" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-alarms_critical" name="SSP has open critical alarms (critical)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="alarms|open_critical" operator="&gt;" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-alarms_high" name="SSP has open high severity alarms (immediate)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="immediate">
+                <Condition instanced="false" key="alarms|open_high" operator="&gt;" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-site_disconnected" name="NSX site connection to SSP is unhealthy (critical)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="status|connection_state" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-site_infra_agent" name="SSP sync agent on the NSX site is not up (warning)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="status|infra_agent_up" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-site_inventory_agent" name="SSP sync agent on the NSX site is not up (warning)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="status|inventory_agent_up" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-backup_missing" name="SSP has no successful backup (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="backup|has_success" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-backup_stale" name="SSP backup is out of date (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="backup|hours_since_success" operator="&gt;" thresholdType="static" type="metric" value="48" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-backup_failed" name="Last SSP backup failed (immediate)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="immediate">
+                <Condition instanced="false" key="backup|last_state" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-license_warning" name="SSP license is expiring (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="license|days_to_expiry" operator="&lt;" thresholdType="static" type="metric" value="30" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-license_critical" name="SSP license is expiring (critical)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="critical">
+                <Condition instanced="false" key="license|days_to_expiry" operator="&lt;" thresholdType="static" type="metric" value="7" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-site_unused_rules" name="High share of unused DFW rules on the NSX site (info)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="info">
+                <Condition instanced="false" key="rules|unused_pct" operator="&gt;=" thresholdType="static" type="metric" value="20" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-policy_unused_rules" name="Most rules in the DFW policy are unused (info)" resourceKind="dfw_policy" waitCycle="2" cancelCycle="2">
+            <State severity="info">
+                <Condition instanced="false" key="rules|unused_pct" operator="&gt;=" thresholdType="static" type="metric" value="50" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-rule_conflicts" name="Rule Analysis found contradicting DFW rules (warning)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="analysis|contradiction" operator="&gt;" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-analysis_old" name="Rule Analysis has not run recently (info)" resourceKind="ssp_site" waitCycle="2" cancelCycle="2">
+            <State severity="info">
+                <Condition instanced="false" key="analysis|age_hours" operator="&gt;" thresholdType="static" type="metric" value="192" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-tracking_off" name="DFW rule usage tracking is not running (warning)" resourceKind="ssp_platform" waitCycle="3" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="rules|tracking_ok" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-coverage_partial" name="DFW rule inventory or counters are incomplete (warning)" resourceKind="ssp_platform" waitCycle="3" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="rules|coverage_complete" operator="=" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-rules_truncated" name="DFW rule count exceeds the configured limit (warning)" resourceKind="ssp_platform" waitCycle="2" cancelCycle="2">
+            <State severity="warning">
+                <Condition instanced="false" key="rules|truncated" operator="&gt;" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+        <SymptomDefinition adapterKind="vDefendSSP" id="SymptomDefinition-vDefendSSP-collection_partial" name="SSP collection is partly failing (info)" resourceKind="ssp_platform" waitCycle="3" cancelCycle="2">
+            <State severity="info">
+                <Condition instanced="false" key="collection|sections_failed" operator="&gt;" thresholdType="static" type="metric" value="0" valueType="numeric"/>
+            </State>
+        </SymptomDefinition>
+    </SymptomDefinitions>
+    <Recommendations>
+        <Recommendation key="Recommendation-vDefendSSP-api_unreachable">
+            <Description>Check the Health|API Error property, then SSP ingress, DNS, the certificate, and the account. An HTTP 401 or 403 points to the credential or role.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-platform_down">
+            <Description>Review the SSP Feature and Service Category objects to find what is down, then use the SSP Installer diagnostics page for pods and nodes.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-platform_degraded">
+            <Description>Review the SSP Feature objects for services that are not up. The Services Not Up property names them.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-platform_storage">
+            <Description>Review flow retention and consider scaling the form factor or storage. Check which Service Category holds the most storage.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-platform_memory">
+            <Description>Review SSP Service Category memory, and consider scaling the form factor.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-platform_cpu">
+            <Description>Review SSP Service Category CPU, and consider scaling the form factor.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-feature_down">
+            <Description>Check the Services Not Up and Replicas values on this object, then review the feature on the SSP System page.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-feature_degraded">
+            <Description>Check the Services Not Up and Replicas values on this object.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-service_unhealthy">
+            <Description>Review the affected service on the SSP System page, and its resource use on this object.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-node_disk">
+            <Description>Review storage on the node, and review SSP capacity for the deployed form factor.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-alarms_critical">
+            <Description>Open System, Alarms in SSP, and follow the recommended action and KB article on each alarm.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-alarms_high">
+            <Description>Open System, Alarms in SSP, and follow the recommended action on each alarm.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-site_disconnected">
+            <Description>Check the Failed Condition Names property, NSX Manager reachability from SSP, and certificates.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-site_agents">
+            <Description>Review the site on the SSP Sites page, and the agent status on NSX Manager.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-backup_missing">
+            <Description>Configure and run SSP backups before relying on the platform for security operations.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-backup_stale">
+            <Description>Check the recurring backup schedule and the backup target. Adjust this threshold if your schedule is less frequent.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-backup_failed">
+            <Description>Review the backup error in SSP, then check the backup target and its credentials.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-license_expiring">
+            <Description>Renew the license through License Hub before it expires.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-site_unused_rules">
+            <Description>Open the Rule Hits and Unused Rules dashboard. Confirm each rule with its owner, because a quiet rule can still be needed, such as for disaster recovery or quarterly jobs. Add intended exceptions to the Exempt Rule Pattern.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-policy_unused_rules">
+            <Description>Review whether this policy is still needed, and confirm with its owner before removing any rule.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-rule_conflicts">
+            <Description>Open Security, Distributed Firewall, Rule Analysis in NSX Manager and review the contradiction anomalies.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-analysis_old">
+            <Description>Check the Auto Analysis schedule. Adjust this threshold if you run analysis monthly or quarterly.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-tracking_off">
+            <Description>Check Collection|Last Errors on this object, and that the Cloud Proxy can reach the Suite API.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-coverage_partial">
+            <Description>Activate Rule Analysis on SSP, or add NSX Manager VIPs and NSX credentials to the adapter instance.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-rules_truncated">
+            <Description>Raise Maximum Rule Objects after checking VCF Operations sizing.</Description>
+        </Recommendation>
+        <Recommendation key="Recommendation-vDefendSSP-collection_partial">
+            <Description>Read Collection|Last Errors on this object. An HTTP 403 on one section usually means the account role needs widening.</Description>
+        </Recommendation>
+    </Recommendations>
+</alertContent>

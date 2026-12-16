@@ -1,0 +1,2 @@
+vmware-aria-operations-integration-sdk-lib~=1.1.0
+requests>=2.32.3,<3

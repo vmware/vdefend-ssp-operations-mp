@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AdapterKind key="vDefendSSP" version="1">
+    <TraversalSpecKinds>
+        <TraversalSpecKind name="vDefend SSP Environment"
+                           rootAdapterKind="vDefendSSP" rootResourceKind="ssp_platform"
+                           usedFor="ALL"
+                           description="Navigate from an SSP platform to its features, services, nodes, NSX sites, policies, and rules.">
+            <ResourcePath path="vDefendSSP::ssp_platform||vDefendSSP::ssp_feature::child"/>
+            <ResourcePath path="vDefendSSP::ssp_platform||vDefendSSP::ssp_service::child"/>
+            <ResourcePath path="vDefendSSP::ssp_platform||vDefendSSP::ssp_node::child"/>
+            <ResourcePath path="vDefendSSP::ssp_platform||vDefendSSP::ssp_site::child||vDefendSSP::dfw_policy::child||vDefendSSP::dfw_rule::child"/>
+        </TraversalSpecKind>
+    </TraversalSpecKinds>
+</AdapterKind>

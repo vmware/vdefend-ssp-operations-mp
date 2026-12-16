@@ -1,0 +1,1 @@
+This Management Pack is not an official Broadcom or VMware product and carries no warranty or support. Validate it in a test environment before production use.

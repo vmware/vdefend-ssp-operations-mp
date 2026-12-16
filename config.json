@@ -1,0 +1,6 @@
+{
+    "container_push_repository": null,
+    "container_repository": "ghcr.io/vmware/vdefend-ssp-operations-mp",
+    "default_memory_limit": 1024,
+    "use_default_registry": false
+}

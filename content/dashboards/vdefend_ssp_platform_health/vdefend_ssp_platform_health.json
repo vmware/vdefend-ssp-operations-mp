@@ -1,0 +1,541 @@
+{
+  "uuid": "cbbf0c05-be46-53c2-aa4d-0038c946698c",
+  "entries": {
+    "resourceKind": [
+      {
+        "resourceKindKey": "ssp_platform",
+        "internalId": "resourceKind:id:0_::_",
+        "adapterKindKey": "vDefendSSP"
+      }
+    ]
+  },
+  "dashboards": [
+    {
+      "id": "2cb942eb-2466-5f0a-a55b-d35036eb2186",
+      "name": "vDefend SSP/Platform Health",
+      "namePath": "vDefend SSP",
+      "description": "Health of the Security Services Platform, its features, services, nodes, and NSX sites.",
+      "shared": true,
+      "temporary": false,
+      "hidden": false,
+      "autoswitchEnabled": false,
+      "importAttempts": 0,
+      "importComplete": true,
+      "columnProportion": "1",
+      "columnCount": 1,
+      "gridsterMaxColumns": 12,
+      "homeTab": false,
+      "rank": 0,
+      "disabled": false,
+      "locked": false,
+      "states": [],
+      "dashboardNavigations": {},
+      "adapterName": "vDefendSSP",
+      "widgets": [
+        {
+          "collapsed": false,
+          "id": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 1,
+            "w": 4,
+            "h": 5
+          },
+          "type": "ResourceList",
+          "title": "1. Select an SSP Platform",
+          "config": {
+            "title": "1. Select an SSP Platform",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "mode": "all",
+            "filterMode": "tagPicker",
+            "tagFilter": {
+              "path": [
+                "/source/kind/kind:resourceKind:id:0_::_"
+              ],
+              "value": {
+                "bus": [],
+                "adapterKind": [],
+                "kind": [
+                  "resourceKind:id:0_::_"
+                ],
+                "exclaim": false,
+                "healthRange": [],
+                "maintenanceSchedule": [],
+                "adapterInstance": [],
+                "collector": [],
+                "tier": [],
+                "state": [],
+                "tag": [],
+                "day": [],
+                "status": []
+              }
+            },
+            "resource": [],
+            "relationshipMode": {
+              "relationshipMode": 0
+            },
+            "additionalColumns": [],
+            "depth": 1,
+            "customFilter": {
+              "filter": [
+                {
+                  "resourceKind": "002010vDefendSSPssp_platform",
+                  "filterTypes": []
+                }
+              ],
+              "excludedResources": null,
+              "includedResources": null
+            },
+            "selectFirstRow": {
+              "selectFirstRow": true
+            },
+            "selfProvider": {
+              "selfProvider": false
+            }
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "7b214651-f73f-59ef-863d-84715925b8ec",
+          "gridsterCoords": {
+            "x": 5,
+            "y": 1,
+            "w": 8,
+            "h": 5
+          },
+          "type": "Scoreboard",
+          "title": "2. Platform Health",
+          "config": {
+            "title": "2. Platform Health",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "visualTheme": 6,
+            "maxCellCount": 100,
+            "showMetricName": {
+              "showMetricName": true
+            },
+            "showDT": {
+              "showDT": false
+            },
+            "relationshipMode": 0,
+            "valueSize": 24,
+            "boxHeight": null,
+            "showResourceName": {
+              "showResourceName": false
+            },
+            "roundDecimals": null,
+            "showMetricUnit": {
+              "showMetricUnit": true
+            },
+            "mode": {
+              "layoutMode": "fixedView"
+            },
+            "labelSize": 12,
+            "metric": {
+              "mode": "resourceKind",
+              "resourceMetrics": [],
+              "resourceKindMetrics": [
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Platform State",
+                  "metricKey": "health|platform_state",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "b59ace66-3018-548d-b45f-fe930a71a490",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Features Down",
+                  "metricKey": "features|down",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "8bbc499c-3a45-5c81-a383-103704850dc0",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Features Degraded",
+                  "metricKey": "features|degraded",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "dc20a3c2-a905-55b2-8706-def367b62c31",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Critical Alarms",
+                  "metricKey": "alarms|open_critical",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "bc5ec98b-e82d-58a4-83d9-352e7da0e99b",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "High Alarms",
+                  "metricKey": "alarms|open_high",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "76b00912-0626-5df1-88bd-ac8efe61ac24",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "CPU",
+                  "metricKey": "cpu|utilization_pct",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "5c9a01e0-31ed-5509-8e6e-36e6912318f9",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Memory",
+                  "metricKey": "memory|utilization_pct",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "483fd44d-a407-5e19-98a0-d61cfd9b32c8",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Storage",
+                  "metricKey": "storage|utilization_pct",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "9d5556ce-625e-5292-9216-d99027721530",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Hours Since Backup",
+                  "metricKey": "backup|hours_since_success",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "1e3a64e0-662e-5066-9550-6b5191746bd3",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Days to License Expiry",
+                  "metricKey": "license|days_to_expiry",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "1d3fa81e-97bc-52f3-8713-deddfa1e317c",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                }
+              ]
+            },
+            "showSparkline": {
+              "showSparkline": true
+            },
+            "boxColumns": 5,
+            "periodLength": "last24Hour",
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "resInteractionMode": null
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "6c17dc65-5435-59c6-a26c-48653b80133f",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 6,
+            "w": 12,
+            "h": 6
+          },
+          "type": "AlertList",
+          "title": "3. Active Alerts",
+          "config": {
+            "title": "3. Active Alerts",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "alertImpact": [],
+            "mode": "resource",
+            "tagFilter": null,
+            "alertAction": [],
+            "criticalityLevel": [],
+            "state": [],
+            "type": [],
+            "status": [
+              0
+            ],
+            "relationshipMode": {
+              "relationshipMode": [
+                -1,
+                0
+              ]
+            },
+            "selfProvider": {
+              "selfProvider": false
+            }
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "236860cf-0bac-5e87-8548-912fb0b45f13",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 12,
+            "w": 6,
+            "h": 7
+          },
+          "type": "View",
+          "title": "4. Features",
+          "config": {
+            "title": "4. Features",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "6b44a26a-1abe-51fc-9ddf-74848cc5cbbf"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "5dc0b3db-fc3e-5a17-9a5d-13f182f6db12",
+          "gridsterCoords": {
+            "x": 7,
+            "y": 12,
+            "w": 6,
+            "h": 7
+          },
+          "type": "View",
+          "title": "5. Service Categories",
+          "config": {
+            "title": "5. Service Categories",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "8fae30af-3aea-5339-ae49-ce795193945f"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "b33786fe-883d-5455-9619-8d9cd19f93f3",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 19,
+            "w": 6,
+            "h": 6
+          },
+          "type": "View",
+          "title": "6. NSX Sites",
+          "config": {
+            "title": "6. NSX Sites",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "5cc56a18-98d5-5ea5-a45c-ee476b06af76"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "6cbc3055-6735-5bf6-b067-fc0007f09c67",
+          "gridsterCoords": {
+            "x": 7,
+            "y": 19,
+            "w": 6,
+            "h": 6
+          },
+          "type": "View",
+          "title": "7. Nodes",
+          "config": {
+            "title": "7. Nodes",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "332463fa-50ff-50d2-bb8e-bc821adc4eae"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "5d42c1e9-86ca-5d4d-b8ba-4c473f4020c8",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 25,
+            "w": 12,
+            "h": 8
+          },
+          "type": "MetricChart",
+          "title": "8. Resource Trend",
+          "config": {
+            "title": "8. Resource Trend",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "metric": {
+              "mode": "resourceKind",
+              "resourceKindMetrics": [
+                {
+                  "colorMethod": 1,
+                  "id": "6cf110e6-fd3c-5b60-ba4a-e91abb753c7b",
+                  "isStringMetric": false,
+                  "metricKey": "cpu|utilization_pct",
+                  "label": "CPU (%)",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                },
+                {
+                  "colorMethod": 1,
+                  "id": "441cbdca-85e9-50ee-aeeb-6c3c736b1691",
+                  "isStringMetric": false,
+                  "metricKey": "memory|utilization_pct",
+                  "label": "Memory (%)",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                },
+                {
+                  "colorMethod": 1,
+                  "id": "513adfd2-7dc6-51bc-88d0-b0ad05414202",
+                  "isStringMetric": false,
+                  "metricKey": "storage|utilization_pct",
+                  "label": "Storage (%)",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                }
+              ]
+            },
+            "selfProvider": {
+              "selfProvider": false
+            }
+          },
+          "height": -1
+        }
+      ],
+      "widgetInteractions": [
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "7b214651-f73f-59ef-863d-84715925b8ec"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "6c17dc65-5435-59c6-a26c-48653b80133f"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "236860cf-0bac-5e87-8548-912fb0b45f13"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "5dc0b3db-fc3e-5a17-9a5d-13f182f6db12"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "b33786fe-883d-5455-9619-8d9cd19f93f3"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "6cbc3055-6735-5bf6-b067-fc0007f09c67"
+        },
+        {
+          "widgetIdProvider": "d120991d-cf74-57c9-83ee-4d76f9c80c42",
+          "type": "resourceId",
+          "widgetIdReceiver": "5d42c1e9-86ca-5d4d-b8ba-4c473f4020c8"
+        }
+      ]
+    }
+  ]
+}

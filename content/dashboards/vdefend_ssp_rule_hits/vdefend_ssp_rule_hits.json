@@ -1,0 +1,486 @@
+{
+  "uuid": "ee8faacd-0a44-5d94-b595-831c92e1b977",
+  "entries": {
+    "resourceKind": [
+      {
+        "resourceKindKey": "ssp_platform",
+        "internalId": "resourceKind:id:0_::_",
+        "adapterKindKey": "vDefendSSP"
+      }
+    ]
+  },
+  "dashboards": [
+    {
+      "id": "0c499a3e-4fb9-5562-93ff-095a7c200fc3",
+      "name": "vDefend SSP/Rule Hits and Unused Rules",
+      "namePath": "vDefend SSP",
+      "description": "Which DFW rules are hit, and which have gone unused.",
+      "shared": true,
+      "temporary": false,
+      "hidden": false,
+      "autoswitchEnabled": false,
+      "importAttempts": 0,
+      "importComplete": true,
+      "columnProportion": "1",
+      "columnCount": 1,
+      "gridsterMaxColumns": 12,
+      "homeTab": false,
+      "rank": 0,
+      "disabled": false,
+      "locked": false,
+      "states": [],
+      "dashboardNavigations": {},
+      "adapterName": "vDefendSSP",
+      "widgets": [
+        {
+          "collapsed": false,
+          "id": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 1,
+            "w": 4,
+            "h": 5
+          },
+          "type": "ResourceList",
+          "title": "1. Select an SSP Platform",
+          "config": {
+            "title": "1. Select an SSP Platform",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "mode": "all",
+            "filterMode": "tagPicker",
+            "tagFilter": {
+              "path": [
+                "/source/kind/kind:resourceKind:id:0_::_"
+              ],
+              "value": {
+                "bus": [],
+                "adapterKind": [],
+                "kind": [
+                  "resourceKind:id:0_::_"
+                ],
+                "exclaim": false,
+                "healthRange": [],
+                "maintenanceSchedule": [],
+                "adapterInstance": [],
+                "collector": [],
+                "tier": [],
+                "state": [],
+                "tag": [],
+                "day": [],
+                "status": []
+              }
+            },
+            "resource": [],
+            "relationshipMode": {
+              "relationshipMode": 0
+            },
+            "additionalColumns": [],
+            "depth": 1,
+            "customFilter": {
+              "filter": [
+                {
+                  "resourceKind": "002010vDefendSSPssp_platform",
+                  "filterTypes": []
+                }
+              ],
+              "excludedResources": null,
+              "includedResources": null
+            },
+            "selectFirstRow": {
+              "selectFirstRow": true
+            },
+            "selfProvider": {
+              "selfProvider": false
+            }
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "3ea48d64-c293-59c0-81aa-7c09aa221273",
+          "gridsterCoords": {
+            "x": 5,
+            "y": 1,
+            "w": 8,
+            "h": 5
+          },
+          "type": "Scoreboard",
+          "title": "2. DFW Rule Summary",
+          "config": {
+            "title": "2. DFW Rule Summary",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "visualTheme": 6,
+            "maxCellCount": 100,
+            "showMetricName": {
+              "showMetricName": true
+            },
+            "showDT": {
+              "showDT": false
+            },
+            "relationshipMode": 0,
+            "valueSize": 24,
+            "boxHeight": null,
+            "showResourceName": {
+              "showResourceName": false
+            },
+            "roundDecimals": null,
+            "showMetricUnit": {
+              "showMetricUnit": true
+            },
+            "mode": {
+              "layoutMode": "fixedView"
+            },
+            "labelSize": 12,
+            "metric": {
+              "mode": "resourceKind",
+              "resourceMetrics": [],
+              "resourceKindMetrics": [
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Rules",
+                  "metricKey": "rules|total",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "ba3c8874-0699-509a-8808-7123a33c33f5",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Active",
+                  "metricKey": "rules|active",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "77792c81-a0a3-50e4-acc8-1d92e9bc8d66",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Unused",
+                  "metricKey": "rules|unused",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "68d69dea-3dc4-5f19-9c99-3cead3585111",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Unused (%)",
+                  "metricKey": "rules|unused_pct",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "c9f463fe-8aa3-55f9-8fd4-55a1324ad2eb",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Never Hit",
+                  "metricKey": "rules|never_hit",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "8d51fad1-a874-51be-b1ce-7aaea1585d9f",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Stale",
+                  "metricKey": "rules|stale",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "b466f111-e6c8-5c81-bb92-035828c917e8",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "New",
+                  "metricKey": "rules|new",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "b23ef869-5dcb-516d-910c-2d927ce0754c",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Disabled",
+                  "metricKey": "rules|disabled",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "732805c9-b3fe-5648-8259-27b5999a4fec",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Exempt",
+                  "metricKey": "rules|exempt",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "dd4d8060-4ee1-57ce-be6e-59c2d17dbb25",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                },
+                {
+                  "metricUnitId": -1,
+                  "unit": "Auto",
+                  "metricName": "Hits (Last Collection)",
+                  "metricKey": "rules|hits_delta",
+                  "isStringMetric": false,
+                  "resourceKindName": "SSP Platform",
+                  "id": "7b93ff69-e2a6-5a6a-80e6-b76e07cbf441",
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "colorMethod": 1
+                }
+              ]
+            },
+            "showSparkline": {
+              "showSparkline": true
+            },
+            "boxColumns": 5,
+            "periodLength": "last24Hour",
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "resInteractionMode": null
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "54f197ab-0680-5c04-9850-732760bdf471",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 6,
+            "w": 12,
+            "h": 9
+          },
+          "type": "View",
+          "title": "3. Unused Rules",
+          "config": {
+            "title": "3. Unused Rules",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "f1edab2a-d291-59bc-95ee-45da76ddbbc8"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "8147f318-ec42-5bf9-84e3-d0477c4271b0",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 15,
+            "w": 6,
+            "h": 8
+          },
+          "type": "View",
+          "title": "4. Busiest Rules",
+          "config": {
+            "title": "4. Busiest Rules",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "b79c70b3-f22c-522c-b311-fe0b69535a40"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "7ca0c472-ee01-5d32-b68e-1ec9c88bf1da",
+          "gridsterCoords": {
+            "x": 7,
+            "y": 15,
+            "w": 6,
+            "h": 8
+          },
+          "type": "View",
+          "title": "5. Policy Rule Hygiene",
+          "config": {
+            "title": "5. Policy Rule Hygiene",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "resource": null,
+            "traversalSpecId": "",
+            "isUpdatedView": true,
+            "chartViewItems": [],
+            "selectFirstRow": {
+              "selectFirstRow": false
+            },
+            "selfProvider": {
+              "selfProvider": false
+            },
+            "viewDefinitionId": "77b56ea7-0705-5bd5-8531-33361ec6390d"
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "80ba7cc8-d3b4-58ef-b466-3a3d953825a7",
+          "gridsterCoords": {
+            "x": 1,
+            "y": 23,
+            "w": 8,
+            "h": 8
+          },
+          "type": "MetricChart",
+          "title": "6. Unused Rule Trend",
+          "config": {
+            "title": "6. Unused Rule Trend",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "metric": {
+              "mode": "resourceKind",
+              "resourceKindMetrics": [
+                {
+                  "colorMethod": 1,
+                  "id": "31efdccd-5cca-5293-b272-0ccebeec7e3f",
+                  "isStringMetric": false,
+                  "metricKey": "rules|unused",
+                  "label": "Unused",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                },
+                {
+                  "colorMethod": 1,
+                  "id": "2b543522-3749-51f7-a5bc-567d975c6762",
+                  "isStringMetric": false,
+                  "metricKey": "rules|never_hit",
+                  "label": "Never Hit",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                },
+                {
+                  "colorMethod": 1,
+                  "id": "fee2ded6-3726-5cc2-9eda-e34595168c8f",
+                  "isStringMetric": false,
+                  "metricKey": "rules|stale",
+                  "label": "Stale",
+                  "metricUnitId": null,
+                  "orangeBound": null,
+                  "redBound": null,
+                  "resourceKindId": "resourceKind:id:0_::_",
+                  "resourceKindName": "SSP Platform",
+                  "unit": null,
+                  "yellowBound": null
+                }
+              ]
+            },
+            "selfProvider": {
+              "selfProvider": false
+            }
+          },
+          "height": -1
+        },
+        {
+          "collapsed": false,
+          "id": "ebb34c8e-d0d6-535c-b713-ae861727c978",
+          "gridsterCoords": {
+            "x": 9,
+            "y": 23,
+            "w": 4,
+            "h": 8
+          },
+          "type": "TextDisplay",
+          "title": "How to Read This Page",
+          "config": {
+            "title": "How to Read This Page",
+            "refreshInterval": 300,
+            "refreshContent": {
+              "refreshContent": true
+            },
+            "editorData": "<div><b>How to read this page</b></div><div><b>Never hit</b> means the counter is at zero, and the rule is past the new rule grace period.</div><div><b>Stale</b> means no counter movement for the unused threshold, 90 days by default.</div><div>Days Since Last Hit is a lower bound unless Last Hit Source is OBSERVED.</div><div><b>Confirm with the rule owner before removing a rule.</b> Disaster recovery and quarterly jobs can stay quiet for months.</div>",
+            "locationFile": "",
+            "locationUrl": "",
+            "titleLocalized": "How to Read This Page",
+            "viewModeHTML": true
+          },
+          "height": -1
+        }
+      ],
+      "widgetInteractions": [
+        {
+          "widgetIdProvider": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "type": "resourceId",
+          "widgetIdReceiver": "3ea48d64-c293-59c0-81aa-7c09aa221273"
+        },
+        {
+          "widgetIdProvider": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "type": "resourceId",
+          "widgetIdReceiver": "54f197ab-0680-5c04-9850-732760bdf471"
+        },
+        {
+          "widgetIdProvider": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "type": "resourceId",
+          "widgetIdReceiver": "8147f318-ec42-5bf9-84e3-d0477c4271b0"
+        },
+        {
+          "widgetIdProvider": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "type": "resourceId",
+          "widgetIdReceiver": "7ca0c472-ee01-5d32-b68e-1ec9c88bf1da"
+        },
+        {
+          "widgetIdProvider": "db06842e-528a-5fd8-bf9a-ba5422f2c4bd",
+          "type": "resourceId",
+          "widgetIdReceiver": "80ba7cc8-d3b4-58ef-b466-3a3d953825a7"
+        }
+      ]
+    }
+  ]
+}
