@@ -65,7 +65,11 @@ fi
 ./venv-build/bin/python tools/set_base_image.py
 
 echo "Building the pak and pushing the adapter image..."
-./venv-build/bin/mp-build --path . --registry-tag "$REGISTRY_TAG"
+# mp-build draws its progress spinner with prompt_toolkit, which needs a terminal.
+# Without one (CI, pipes) it hangs on the first spinner, so --no-ttl switches to plain log output.
+mp_build_args=(--path . --registry-tag "$REGISTRY_TAG")
+[[ -t 0 && -t 1 ]] || mp_build_args+=(--no-ttl)
+./venv-build/bin/mp-build "${mp_build_args[@]}"
 
 echo
 echo "Done. Install build/*.pak from Integrations > Repository in VCF Operations."
