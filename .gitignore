@@ -1,0 +1,22 @@
+logs
+build
+connections.json
+venv*
+__pycache__
+.pytest_cache
+probe_report.json
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment files and key material
+.env
+.env.*
+*.pem
+*.key
+
+# Build artifacts
+*.pak
+*.egg-info/
