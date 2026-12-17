@@ -33,7 +33,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # Attach the pak to the release
+      contents: write   # Attach the pak and image to the release
       packages: write   # Push the image to GHCR
     steps:
       - uses: actions/checkout@v4
@@ -88,6 +88,7 @@ jobs:
           tools/build.sh "$image"
 
       - name: Check the pushed image is linux/amd64
+        id: image
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           # The digest is recorded in the .conf file inside adapter.zip inside the pak.
@@ -105,22 +106,45 @@ jobs:
           )"
           [[ -n "$digest" ]] || { echo "No image digest found in the pak." >&2; exit 1; }
           echo "Image digest in the pak: $digest"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
           docker pull "$image@$digest" >/dev/null
           platform="$(docker image inspect "$image@$digest" --format '{{.Os}}/{{.Architecture}}')"
           echo "Image platform: $platform"
           [[ "$platform" == "linux/amd64" ]] || { echo "Expected linux/amd64." >&2; exit 1; }
 
+      - name: Save the image for offline loading
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          # For Cloud Proxies with no internet access. The image is already on the runner,
+          # pulled by digest, so it has no name. Tag it so the saved file carries a name.
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          version="$(python3 -c 'import json; print(json.load(open("manifest.txt"))["version"])')"
+          docker tag "$image@$DIGEST" "$image:$version"
+          file="build/vdefend-ssp-mp-image-$version.tar.gz"
+          docker save "$image:$version" | gzip > "$file"
+          ls -lh "$file"
+          sha256sum "$file"
+          echo "Saved $image:$version ($DIGEST)"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: vdefend-ssp-mp-pak
+          name: vdefend-ssp-mp-pak-${{ github.run_number }}
           path: build/*.pak
           if-no-files-found: error
 
-      - name: Attach the pak to the release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vdefend-ssp-mp-image-${{ github.run_number }}
+          path: build/*.tar.gz
+          if-no-files-found: error
+          compression-level: 0   # The file is already gzipped
+
+      - name: Attach the pak and image to the release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
               || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" build/*.pak --clobber
+          gh release upload "$GITHUB_REF_NAME" build/*.pak build/*.tar.gz --clobber
