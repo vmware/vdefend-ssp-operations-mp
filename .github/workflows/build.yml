@@ -116,15 +116,23 @@ jobs:
         env:
           DIGEST: ${{ steps.image.outputs.digest }}
         run: |
-          # For Cloud Proxies with no internet access. The image is already on the runner,
-          # pulled by digest, so it has no name. Tag it so the saved file carries a name.
+          # For Cloud Proxies with no internet access.
+          # This copies the image from the registry into an OCI archive, so the manifest is
+          # kept byte for byte and the digest the pak pins still matches after "docker load".
+          # "docker save" on this runner would not do that: the runner's classic image store
+          # writes a legacy tarball and the digest is lost.
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           version="$(python3 -c 'import json; print(json.load(open("manifest.txt"))["version"])')"
-          docker tag "$image@$DIGEST" "$image:$version"
-          file="build/vdefend-ssp-mp-image-$version.tar.gz"
-          docker save "$image:$version" | gzip > "$file"
-          ls -lh "$file"
-          sha256sum "$file"
+          command -v skopeo >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq skopeo; }
+          tar_file="build/vdefend-ssp-mp-image-$version.tar"
+          skopeo copy --override-os linux --override-arch amd64 \
+              "docker://$image@$DIGEST" "oci-archive:$tar_file:$image:$version"
+          # The archive must hold the very manifest the pak pins.
+          tar -xOf "$tar_file" index.json | grep -q "$DIGEST" \
+              || { echo "The archive does not contain manifest $DIGEST." >&2; exit 1; }
+          gzip "$tar_file"
+          ls -lh "$tar_file.gz"
+          sha256sum "$tar_file.gz"
           echo "Saved $image:$version ($DIGEST)"
 
       - uses: actions/upload-artifact@v4
