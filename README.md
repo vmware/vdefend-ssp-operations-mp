@@ -33,8 +33,6 @@ This management pack is built on the VCF Operations Integration SDK. It is not a
 
 **Download it.** Take the `.pak` from the [latest release](../../releases/latest). The release workflow builds it and pushes the adapter image to GHCR. The image package must be public, because the Cloud Proxy pulls it anonymously.
 
-**No internet on the Cloud Proxy?** Also download `vdefend-ssp-mp-image-<version>.tar.gz` from the same release, and see [Cloud Proxy without internet access](#cloud-proxy-without-internet-access).
-
 **Or build it from source**, if you need your own registry or have changed the code. See [Build from source](#build-from-source) below.
 
 ### 2. Install
@@ -181,51 +179,6 @@ Every rule becomes an object, so check your VCF Operations sizing against your r
 | 20,000 | About 10 s | 78 MB | 770 MB |
 
 These figures exclude real API latency, so expect longer on a live system. For rule counts near 20,000, raise **Adapter Memory Limit** to 2048 MB.
-
-## Cloud Proxy without internet access
-
-If the Cloud Proxy can't reach `ghcr.io`, load the adapter image onto it by hand. Cloud Proxies check for a local image first.
-
-1. From the same [release](../../releases/latest), download the `.pak` and `vdefend-ssp-mp-image-<version>.tar.gz`. They must match. The image is the one the pak points at.
-2. Copy the image file to the Cloud Proxy. You don't need to unpack it.
-
-    ```bash
-    scp vdefend-ssp-mp-image-<version>.tar.gz root@<cloud-proxy>:/tmp/
-    ```
-
-3. On the Cloud Proxy, load it:
-
-    ```bash
-    docker load -i /tmp/vdefend-ssp-mp-image-<version>.tar.gz
-    ```
-
-    The output should read `Loaded image: ghcr.io/vmware/vdefend-ssp-operations-mp:<version>`.
-
-4. Check the image has the right name and tag:
-
-    ```bash
-    docker image ls ghcr.io/vmware/vdefend-ssp-operations-mp
-    ```
-
-    If the output said `Loaded image ID: sha256:...` instead, or the list is empty, the image has no name. Tag it by hand, using the ID from the load output. `docker image ls -a` also lists unnamed images.
-
-    ```bash
-    docker tag <image id> ghcr.io/vmware/vdefend-ssp-operations-mp:<version>
-    ```
-
-    Keep the repository name exactly as shown. A different name won't match what the pak points at.
-
-5. Check the Cloud Proxy can find the exact image the pak pins. The digest is in the `.conf` file inside `adapter.zip` inside the pak.
-
-    ```bash
-    docker image inspect ghcr.io/vmware/vdefend-ssp-operations-mp@sha256:<digest> --format '{{.Id}}'
-    ```
-
-    An image ID means the image is in place. `No such image` means the Cloud Proxy will still try to pull it, so use a private registry instead (see below).
-
-6. Install the pak from **Integrations > Repository** as usual.
-
-Repeat steps 2 to 5 on every Cloud Proxy that runs the adapter.
 
 ## Private registries
 

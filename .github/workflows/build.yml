@@ -33,7 +33,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # Attach the pak and image to the release
+      contents: write   # Attach the pak to the release
       packages: write   # Push the image to GHCR
     steps:
       - uses: actions/checkout@v4
@@ -88,7 +88,6 @@ jobs:
           tools/build.sh "$image"
 
       - name: Check the pushed image is linux/amd64
-        id: image
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           # The digest is recorded in the .conf file inside adapter.zip inside the pak.
@@ -106,45 +105,10 @@ jobs:
           )"
           [[ -n "$digest" ]] || { echo "No image digest found in the pak." >&2; exit 1; }
           echo "Image digest in the pak: $digest"
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
           docker pull "$image@$digest" >/dev/null
           platform="$(docker image inspect "$image@$digest" --format '{{.Os}}/{{.Architecture}}')"
           echo "Image platform: $platform"
           [[ "$platform" == "linux/amd64" ]] || { echo "Expected linux/amd64." >&2; exit 1; }
-
-      - name: Save the image for offline loading
-        env:
-          DIGEST: ${{ steps.image.outputs.digest }}
-        run: |
-          # For Cloud Proxies with no internet access.
-          # The runner's Docker uses the classic image store, and "docker save" from it
-          # loses the registry manifest, so the digest the pak pins would not match.
-          # Switch Docker to the containerd image store first. Its "docker save" keeps the
-          # manifest (index.json and blobs/) and also writes manifest.json, so the file
-          # loads on both kinds of store, which the Cloud Proxy's classic store needs.
-          image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          version="$(python3 -c 'import json; print(json.load(open("manifest.txt"))["version"])')"
-
-          existing='{}'
-          [[ -f /etc/docker/daemon.json ]] && existing="$(cat /etc/docker/daemon.json)"
-          echo "$existing" | jq '.features["containerd-snapshotter"] = true' | sudo tee /etc/docker/daemon.json >/dev/null
-          sudo systemctl restart docker
-          docker info --format '{{ .DriverStatus }}'
-
-          docker pull "$image@$DIGEST" >/dev/null
-          docker tag "$image@$DIGEST" "$image:$version"
-          file="build/vdefend-ssp-mp-image-$version.tar.gz"
-          docker save "$image:$version" | gzip > "$file"
-
-          # The file must hold the manifest the pak pins, and manifest.json for older loaders.
-          listing="$(tar -tzf "$file")"
-          grep -qx "blobs/sha256/${DIGEST#sha256:}" <<<"$listing" \
-              || { echo "The file does not contain manifest $DIGEST." >&2; exit 1; }
-          grep -qx "manifest.json" <<<"$listing" \
-              || { echo "The file has no manifest.json." >&2; exit 1; }
-          ls -lh "$file"
-          sha256sum "$file"
-          echo "Saved $image:$version ($DIGEST)"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -152,18 +116,11 @@ jobs:
           path: build/*.pak
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: vdefend-ssp-mp-image-${{ github.run_number }}
-          path: build/*.tar.gz
-          if-no-files-found: error
-          compression-level: 0   # The file is already gzipped
-
-      - name: Attach the pak and image to the release
+      - name: Attach the pak to the release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
               || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" build/*.pak build/*.tar.gz --clobber
+          gh release upload "$GITHUB_REF_NAME" build/*.pak --clobber
